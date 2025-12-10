@@ -5,6 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ShoesShop"
       Title="Страница входа">
+
     <Page.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -13,27 +14,44 @@
         </ResourceDictionary>
     </Page.Resources>
 
-    <ScrollViewer>
-        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="250">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="300" Margin="20">
             <Grid.RowDefinitions>
-                <RowDefinition></RowDefinition>
-                <RowDefinition></RowDefinition>
-                <RowDefinition></RowDefinition>
-                <RowDefinition></RowDefinition>
-                <RowDefinition></RowDefinition>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"></ColumnDefinition>
-                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Click="Button_Click">Товары (Гость)</Button>
-            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Text="Авторизация" FontWeight="Bold"></TextBlock>
-            <TextBlock Grid.Row="2" Grid.Column="0" Text="Логин"></TextBlock>
-            <TextBox Name="TextBox_Login" Grid.Row="2" Grid.Column="1"></TextBox>
-            <TextBlock Grid.Row="3" Grid.Column="0" Text="Пароль"></TextBlock>
-            <PasswordBox Name="PasswordBox_Password" Grid.Row="3" Grid.Column="1"></PasswordBox>
 
-            <Button Name="Button_Login" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Click="Button_Login_Click">Войти</Button>
+            <Button Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" 
+                    Margin="0,0,0,20" Padding="10,5"
+                    Click="Button_Click">
+                Товары (Гость)
+            </Button>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                       Text="Авторизация" FontWeight="Bold" FontSize="18"
+                       HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" 
+                       Text="Логин:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+            <TextBox Name="TextBox_Login" Grid.Row="2" Grid.Column="1" 
+                     Margin="0,0,0,10" Padding="5" VerticalContentAlignment="Center"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" 
+                       Text="Пароль:" VerticalAlignment="Center" Margin="0,0,10,20"/>
+            <PasswordBox Name="PasswordBox_Password" Grid.Row="3" Grid.Column="1" 
+                         Margin="0,0,0,20" Padding="5" VerticalContentAlignment="Center"/>
+
+            <Button Name="Button_Login" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" 
+                    Padding="10,5" Click="Button_Login_Click">
+                Войти
+            </Button>
         </Grid>
     </ScrollViewer>
 </Page>

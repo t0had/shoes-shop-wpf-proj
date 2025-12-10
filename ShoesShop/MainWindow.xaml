@@ -5,7 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ShoesShop"
         mc:Ignorable="d"
-        Title="Магазин по продаже обуви" Height="450" Width="800" Icon="/Icon.ico">
+        Title="Магазин по продаже обуви" 
+        Height="700" Width="1200" 
+        WindowStartupLocation="CenterScreen"
+        Icon="/Icon.ico">
     <Window.Resources>
         <ResourceDictionary Source="/Dictionary1.xaml"></ResourceDictionary>
     </Window.Resources>
@@ -14,7 +17,8 @@
             <RowDefinition Height="Auto"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
+
+        <Grid Grid.Row="0" Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
@@ -25,13 +29,42 @@
                 <ColumnDefinition Width="Auto"></ColumnDefinition>
                 <ColumnDefinition></ColumnDefinition>
             </Grid.ColumnDefinitions>
-            <Image Grid.Row="0" Grid.Column="0" Source="/Icon.png" Width="50" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"></Image>
-            <TextBlock Grid.Row="0" Grid.Column="1" Text="Магазин по продаже обуви" FontWeight="Bold"></TextBlock>
-            <TextBlock Name="TextBlock_FIO" Grid.Row="0" Grid.Column="2" HorizontalAlignment="Right"></TextBlock>
 
-            <Button Name="Button_Back" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Click="Button_Back_Click">Назад</Button>
-            <Button Name="Button_GoToLogin" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Click="Button_GoToLogin_Click">Страница входа</Button>
+            <Image Grid.Row="0" Grid.Column="0" 
+                   Source="/Icon.png" 
+                   Width="50" Height="50"
+                   Stretch="Uniform" 
+                   RenderOptions.BitmapScalingMode="HighQuality"
+                   Margin="0,0,10,10"></Image>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" 
+                       Text="Магазин по продаже обуви" 
+                       FontWeight="Bold" 
+                       FontSize="16"
+                       VerticalAlignment="Center"></TextBlock>
+
+            <TextBlock Name="TextBlock_FIO" 
+                       Grid.Row="0" Grid.Column="2" 
+                       HorizontalAlignment="Right" 
+                       VerticalAlignment="Center"
+                       FontWeight="SemiBold"></TextBlock>
+
+            <Button Name="Button_Back" 
+                    Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" 
+                    Margin="0,0,0,5" Padding="5"
+                    Click="Button_Back_Click">Назад</Button>
+
+            <Button Name="Button_GoToLogin" 
+                    Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" 
+                    Margin="0,0,0,10" Padding="5"
+                    Click="Button_GoToLogin_Click">Страница входа</Button>
         </Grid>
-        <Frame Name="MainFrame" Grid.Row="1" Source="/LoginPage.xaml" NavigationUIVisibility="Hidden"></Frame>
+
+        <Frame Name="MainFrame" 
+               Grid.Row="1" 
+               Source="/LoginPage.xaml" 
+               NavigationUIVisibility="Hidden"
+               BorderBrush="LightGray"
+               BorderThickness="0,1,0,0"></Frame>
     </Grid>
 </Window>

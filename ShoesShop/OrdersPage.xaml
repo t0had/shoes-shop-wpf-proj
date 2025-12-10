@@ -4,8 +4,11 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:ShoesShop"
+      mc:Ignorable="d"
       Title="Страница заказов"
+      d:DesignHeight="600" d:DesignWidth="800"
       Loaded="Page_Loaded">
+
     <Page.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -14,84 +17,90 @@
         </ResourceDictionary>
     </Page.Resources>
 
-    <ScrollViewer>
-        <Grid HorizontalAlignment="Center" VerticalAlignment="Center" MinWidth="500">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"></RowDefinition>
-                <RowDefinition Height="Auto"></RowDefinition>
-                <RowDefinition></RowDefinition>
-            </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="Заказы" FontWeight="Bold"></TextBlock>
-            <Grid Name="Grid_Add_Delete" Grid.Row="1" Visibility="Collapsed">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                </Grid.ColumnDefinitions>
-                <Button Name="Button_Add" Grid.Column="0" Click="Button_Add_Click">Добавить заказ</Button>
-                <Button Name="Button_Delete" Grid.Column="1" Click="Button_Delete_Click">Удалить выбранные записи</Button>
-            </Grid>
-            <ListBox Name="ListBox_Data" Grid.Row="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" SelectionMode="Multiple" ScrollViewer.CanContentScroll="False">
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem">
-                        <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"></EventSetter>
-                    </Style>
-                </ListBox.ItemContainerStyle>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <DataTemplate.Resources>
-                            <ResourceDictionary>
-                                <ResourceDictionary.MergedDictionaries>
-                                    <ResourceDictionary Source="/Dictionary1.xaml"></ResourceDictionary>
-                                </ResourceDictionary.MergedDictionaries>
-                            </ResourceDictionary>
-                        </DataTemplate.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Список заказов" FontWeight="Bold" FontSize="24" Margin="20,20,20,10" HorizontalAlignment="Center"/>
+
+        <Grid Name="Grid_Add_Delete" Grid.Row="1" Visibility="Collapsed" Margin="20,0,20,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button Name="Button_Add" Grid.Column="0" Margin="0,0,5,0" Padding="10,5" Click="Button_Add_Click">Добавить заказ</Button>
+            <Button Name="Button_Delete" Grid.Column="1" Margin="5,0,0,0" Padding="10,5" Click="Button_Delete_Click">Удалить выбранные</Button>
+        </Grid>
+
+        <ListBox Name="ListBox_Data" Grid.Row="2" Margin="20,0,20,20" 
+                 HorizontalContentAlignment="Stretch" 
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 SelectionMode="Multiple">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"></EventSetter>
+                    <Setter Property="Margin" Value="0,0,0,10"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Background="White">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition></ColumnDefinition>
-                                <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Grid Grid.Column="0">
+                            <Grid Grid.Column="0" Margin="0,0,10,0">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"></ColumnDefinition>
-                                    <ColumnDefinition></ColumnDefinition>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
-                                    <RowDefinition></RowDefinition>
-                                    <RowDefinition></RowDefinition>
-                                    <RowDefinition></RowDefinition>
-                                    <RowDefinition></RowDefinition>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Товары"></TextBlock>
-                                <DataGrid Grid.Row="0" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding ShopOrderDetailList}">
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Товары:" FontWeight="Bold" Margin="0,0,10,10" VerticalAlignment="Top"/>
+                                <DataGrid Grid.Row="0" Grid.Column="1" 
+                                          AutoGenerateColumns="False" 
+                                          IsReadOnly="True" 
+                                          HeadersVisibility="Column"
+                                          ItemsSource="{Binding ShopOrderDetailList}"
+                                          MaxHeight="100" Margin="0,0,0,10">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Описание" Binding="{Binding Product.ProductDescription}"></DataGridTextColumn>
-                                        <DataGridTextColumn Header="Количество" Binding="{Binding Amount}"></DataGridTextColumn>
+                                        <DataGridTextColumn Header="Описание" Binding="{Binding Product.ProductDescription}" Width="*"/>
+                                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Amount}" Width="Auto"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
 
-                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус заказа"></TextBlock>
-                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OrderStatus.Name}"></TextBlock>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Статус:" FontWeight="Bold" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding OrderStatus.Name}" Margin="0,0,0,5"/>
 
-                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Адрес пункта выдачи"></TextBlock>
-                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PickupPoint.FullAddress}"></TextBlock>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Пункт выдачи:" FontWeight="Bold" Margin="0,0,10,5"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding PickupPoint.FullAddress}" TextWrapping="Wrap" Margin="0,0,0,5"/>
 
-                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата заказа"></TextBlock>
-                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding OrderDate}"></TextBlock>
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="Дата заказа:" FontWeight="Bold" Margin="0,0,10,0"/>
+                                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding OrderDate, StringFormat=d}"/>
                             </Grid>
 
-                            <Grid Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"></ColumnDefinition>
-                                    <ColumnDefinition></ColumnDefinition>
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Дата доставки"></TextBlock>
-                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DeliveryDate}"></TextBlock>
-                            </Grid>
+                            <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Дата доставки" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding DeliveryDate, StringFormat=d}" HorizontalAlignment="Center" FontSize="16"/>
+                                </StackPanel>
+                            </Border>
                         </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </Grid>
-    </ScrollViewer>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
 </Page>
