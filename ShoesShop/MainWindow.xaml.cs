@@ -19,6 +19,7 @@ namespace ShoesShop
 
         private void Button_GoToLogin_Click(object sender, RoutedEventArgs e)
         {
+            TextBlock_FIO.Text = null;
             MainFrame.NavigationService.Navigate(new LoginPage());
         }
     }
