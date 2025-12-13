@@ -34,6 +34,5 @@ SET IDENTITY_INSERT ShopOrder ON
 INSERT INTO ShopOrder (ID, OrderDate, DeliveryDate, PickupPointID, ClientID, Code, OrderStatusID)
 SELECT Номер_Заказа, Дата_Заказа, Дата_Доставки, Адрес_Пункта_Выдачи, (SELECT ID FROM ShopUser WHERE ShopUser.UserFIO = ЗаказImport.ФИО_Авторизированного_Клиента), Код_Для_Получения, (SELECT ID FROM OrderStatus WHERE OrderStatus.Name = ЗаказImport.Статус_Заказа) FROM ЗаказImport;
 
-
 INSERT INTO ShopOrderDetail (ShopOrderID, ProductID, Amount)
 SELECT Номер_Заказа, (SELECT ID FROM Product WHERE Product.ProductArticle = ДеталиЗаказаImport.Товар), Количество FROM ДеталиЗаказаImport;
